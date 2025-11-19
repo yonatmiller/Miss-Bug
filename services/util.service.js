@@ -67,3 +67,14 @@ export function makeId(length = 5) {
     }
     return text
 }
+
+export function debounce(fn, delay) {
+	let timer
+	return (...args) => {
+		// clear any pre-existing timer
+		if (timer) clearTimeout(timer)
+
+		// call the function if time expires
+		timer = setTimeout(() => fn(...args), delay)
+	}
+}

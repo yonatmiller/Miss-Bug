@@ -1,7 +1,8 @@
-const { useState, useEffect } = React
+const { useState, useEffect, useRef } = React
 
 import { bugService } from '../services/bug.service.remote.js'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service.js'
+import { debounce } from '../services/util.service.js'
 
 import { BugFilter } from '../cmps/BugFilter.jsx'
 import { BugList } from '../cmps/BugList.jsx'
@@ -9,8 +10,13 @@ import { BugList } from '../cmps/BugList.jsx'
 export function BugIndex() {
     const [bugs, setBugs] = useState(null)
     const [filterBy, setFilterBy] = useState(bugService.getDefaultFilter())
+     const debouncedOnSetFilterBy = 
+         useRef(debounce(onSetFilterBy, 500)).current
 
     useEffect(loadBugs, [filterBy])
+
+
+   
 
     function loadBugs() {
         bugService.query(filterBy)
@@ -31,6 +37,7 @@ export function BugIndex() {
     function onAddBug() {
         const bug = {
             title: prompt('Bug title?', 'Bug ' + Date.now()),
+            description: prompt('Bug title?', 'problem when clicking Save'),
             severity: +prompt('Bug severity?', 3)
         }
 
@@ -43,15 +50,15 @@ export function BugIndex() {
     }
 
     function onEditBug(bug) {
-        const severity = +prompt('New severity?', bug.severity)
+        const severity = +prompt('New severity?', bug.severity)     
         const bugToSave = { ...bug, severity }
-
+        
         bugService.save(bugToSave)
             .then(savedBug => {
                 const bugsToUpdate = bugs.map(currBug =>
                     currBug._id === savedBug._id ? savedBug : currBug)
-
                 setBugs(bugsToUpdate)
+                
                 showSuccessMsg('Bug updated')
             })
             .catch(err => showErrorMsg('Cannot update bug', err))
@@ -62,8 +69,8 @@ export function BugIndex() {
     }
 
     return <section className="bug-index main-content">
-        
-        <BugFilter filterBy={filterBy} onSetFilterBy={onSetFilterBy} />
+    
+        <BugFilter filterBy={filterBy} onSetFilterBy={debouncedOnSetFilterBy} />
         <header>
             <h3>Bug List</h3>
             <button onClick={onAddBug}>Add Bug</button>

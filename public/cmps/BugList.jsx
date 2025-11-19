@@ -10,7 +10,7 @@ export function BugList({ bugs, onRemoveBug, onEditBug }) {
             <li key={bug._id}>
                 <BugPreview bug={bug} />
                 <section className="actions">
-                    <button><Link to={`/bug/${bug._id}`}>Details</Link></button>
+                    <button ><Link to={`/bug/${bug._id}`}>Details</Link></button>
                     <button onClick={() => onEditBug(bug)}>Edit</button>
                     <button onClick={() => onRemoveBug(bug._id)}>x</button>
                 </section>

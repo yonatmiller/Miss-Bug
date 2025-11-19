@@ -1,28 +1,44 @@
 [
   {
-    "_id": "abc123",
-    "title": "abc",
-    "description": "abcc",
-    "severity": null
+    "_id": "bug001",
+    "title": "Login button not responding",
+    "description": "Clicking the login button does nothing on Chrome.",
+    "severity": 2
   },
   {
-    "_id": "abc124",
-    "title": "Cannot save anewcar",
+    "_id": "bug002",
+    "title": "Missing profile image",
+    "description": "User profile image does not load on the dashboard.",
+    "severity": 1
+  },
+  {
+    "_id": "bug003",
+    "title": "Crash on save",
+    "description": "App crashes when saving large documents.",
+    "severity": 3
+  },
+  {
+    "_id": "bug004",
+    "title": "Incorrect total calculation",
+    "description": "Shopping cart displays a wrong total when applying a coupon.",
+    "severity": 2
+  },
+  {
+    "_id": "bug005",
+    "title": "Slow loading",
+    "description": "Main page loads slowly on mobile devices.",
+    "severity": 1
+  },
+  {
+    "_id": "bug006",
+    "title": "Notifications not sent",
+    "description": "Email notifications are not triggered for new messages.",
+    "severity": 3
+  },
+  {
+    "title": "Bug 1763573175863",
     "description": "problem when clicking Save",
     "severity": 3,
-    "createdAt": 1542107359454
-  },
-  {
-    "_id": "g0usX",
-    "severity": null
-  },
-  {
-    "_id": "GiNYg",
-    "title": "aaa",
-    "severity": null
-  },
-  {
-    "_id": "4uQRN",
-    "severity": null
+    "_id": "b4a4E"
   }
 ]

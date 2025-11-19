@@ -15,19 +15,31 @@ export const bugService = {
 }
 
 function query(filterBy = {}) {
-    return axios.get(BASE_URL)
-        .then(res => res.data)
-        .then(bugs => {
-            if (filterBy.txt) {
-                const regExp = new RegExp(filterBy.txt, 'i')
-                bugs = bugs.filter(bug => regExp.test(bug.title))
-            }
+    // return axios.get(BASE_URL, { params: filterBy })
+    //     .then(res => res.data)
+    //     .then(bugs => {
+    //         if (filterBy.txt) {
+    //             const regExp = new RegExp(filterBy.txt, 'i')
+    //             bugs = bugs.filter(bug => regExp.test(bug.title))
+    //         }
 
-            if (filterBy.minSeverity) {
-                bugs = bugs.filter(bug => bug.severity >= filterBy.minSeverity)
-            }
-            return bugs
-        })
+    //         if (filterBy.minSeverity) {
+    //             bugs = bugs.filter(bug => bug.severity >= filterBy.minSeverity)
+    //         }
+
+    //         if (filterBy.paginationOn){
+    //             const startIdx = filterBy.pageIdx * PAGE_SIZE
+    //             const endtIdx = startIdx + PAGE_SIZE
+
+    //             bugs = bugs.slice(startIdx, endtIdx)
+    //         }
+    //         return bugs
+    //     })
+
+    console.log(filterBy);
+
+    return axios.get(BASE_URL, { params: filterBy })
+        .then(res => res.data)
 }
 
 function get(bugId) {
@@ -39,22 +51,38 @@ function remove(bugId) {
     return axios.get(BASE_URL + '/' + bugId + '/remove')
 }
 
-function save(bug) {
-    const queryStr = '/save?' +
-        `vendor=${bug.vendor}&` +
-        `speed=${bug.speed}&` +
-        `id=${bug._id || ''}`
+// function save(bug) {
+//     const queryStr = '/save?' +
+//         `title=${bug.title}&` +
+//         `description=${bug.description}&`+
+//         `severity=${bug.severity}&` +
+//         `id=${bug._id || ''}`
 
-    return axios.get(BASE_URL + queryStr)
-        .then(res => res.data)
+//     return axios.get(BASE_URL + queryStr)
+//         .then(res => res.data)
+// }
+
+function save(bug) {
+    if (bug._id) {
+        return axios.put(BASE_URL + `/${bug._id}`, bug)
+            .then(res => res.data)
+    } else {
+        return axios.post(BASE_URL, bug)
+            .then(res => res.data)
+    }
 }
 
-function getEmptyBug(vendor = '', speed = '') {
-    return { vendor, speed }
+function getEmptyBug(title = '', severity = '') {
+    return { title, description, severity }
 }
 
 function getDefaultFilter() {
-    return { txt: '', minSpeed: '' }
+    return {
+        txt: '',
+        minSeverity: 0,
+        paginationOn: false,
+        pageIdx: 0
+    }
 }
 
 function _createBugs() {
@@ -69,8 +97,8 @@ function _createBugs() {
     }
 }
 
-function _createBug(vendor, speed = 250) {
-    const bug = getEmptyBug(vendor, speed)
+function _createBug(title, severity = 0) {
+    const bug = getEmptyBug(title, description, severity)
     bug._id = utilService.makeId()
     return bug
 }
