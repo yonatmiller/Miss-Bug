@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "u100",
+    "username": "admin",
+    "fullname": "Admin Adminov",
+    "password": "admin",
+    "score": 100,
+    "isAdmin": true
+  },
+  {
+    "_id": "u101",
+    "username": "sara123",
+    "fullname": "Sara Levi",
+    "password": "sara123",
+    "score": 82
+  },
+  {
+    "_id": "u102",
+    "username": "davidM",
+    "fullname": "David Mizrahi",
+    "password": "davidpass",
+    "score": 67
+  },
+  {
+    "_id": "u103",
+    "username": "noaK",
+    "fullname": "Noa Kaplan",
+    "password": "noa2024",
+    "score": 91
+  },
+  {
+    "_id": "u104",
+    "username": "ronen77",
+    "fullname": "Ronen Cohen",
+    "password": "ronen77",
+    "score": 74
+  }
+]
